@@ -11,13 +11,12 @@ Ein schlichter Jeopardy Creator für den Unterricht. Keine Installation und kein
 
 ## Bedienung
 
-- **Meine Spiele:** Beispielspiel verwenden oder ein Spiel erstellen/importieren.
-- **Lehrermodus:** Spielfeld bedienen, Lösungen sehen, Punkte vergeben, Timer und Teamwechsel steuern.
-- **Spielansicht öffnen:** Separates Browserfenster für den Beamer. Das Fenster auf den erweiterten Bildschirm ziehen. Beide Fenster müssen im gleichen Browserprofil und auf derselben Website geöffnet sein.
-- **Einfaches Spiel:** Spezialfelder, Finale und Timer können ausgeschaltet bleiben.
-- **Challenges:** Fest definierte Alle-Team-Felder oder zufällige Felder aus dem Challenge-Pool. Bei einer Challenge bleibt das ursprünglich auswählende Team am Zug.
-- **Medien:** Optionale direkte Bild-, Audio- oder Video-URLs; YouTube-Links werden unterstützt. Wiedergabe bei Bedarf direkt im Spiel- oder Lehrermodus starten. Medien müssen erreichbar sein und die Einbettung erlauben.
-- **Speicherung:** Spiele und aktueller Spielstand werden lokal im Browser gespeichert. JSON-Export ist als Backup verfügbar. Supabase ist in diesem Prototyp noch nicht angeschlossen; geräteübergreifende Synchronisierung und Login folgen erst mit einem konfigurierten Projekt.
+- **Lehrermodus:** Spiele erstellen, importieren, bearbeiten und verwalten. Spielfarbe und optionale Regeln werden pro Spiel gespeichert.
+- **Spielmodus:** Direkt bedienbares Spielfeld für den Beamer im selben Fenster. Lösungen erscheinen erst nach Klick auf Lösung anzeigen. Punkte, Timer, Rückgängig und Rückkehr zum Lehrermodus sind integriert.
+- **Spielstart:** Nur Teamanzahl, Teamnamen und Standardantwortzeit einstellen.
+- **Spezialfelder:** Alle-Team-Challenges und doppelte Punkte werden im Creator fest auf bestimmten Feldern definiert und erst beim Öffnen sichtbar. Bei Challenges bleibt das ursprünglich auswählende Team am Zug.
+- **Medien:** Optionale direkte Bild-, Audio- oder Video-URLs; YouTube-Links werden unterstützt. Medien müssen erreichbar sein und die Einbettung erlauben.
+- **Speicherung:** Spiele und Spielstand werden lokal im Browser gespeichert. JSON-Export dient als Backup. Supabase ist noch nicht angeschlossen.
 
 ## Import aus ChatGPT
 
@@ -50,7 +49,7 @@ Im Creator unter Importieren → Format / ChatGPT-Prompt den Prompt kopieren und
   "settings": {
     "teams": 3,
     "timer": 0,
-    "randomChallenges": 0,
+    "theme": "blue",
     "negative": false,
     "turn": "rotate",
     "final": false
@@ -59,10 +58,10 @@ Im Creator unter Importieren → Format / ChatGPT-Prompt den Prompt kopieren und
 ```
 
 - Erforderlich: Titel, Kategorien, Fragen und Antworten; Punktwerte werden bei Bedarf ergänzt.
-- Optional: `type` (normal, challenge, double), `seconds`, `media` (Objekt mit type: image/audio/video und url), `challenges` und `final` (Frage und Antwort).
+- Optional: `type` (normal, challenge, double), `seconds`, `media` (Objekt mit type: image/audio/video und url), `final` (Frage und Antwort), `settings.theme` (blue, purple, green, red, teal, gold).
 - 1 bis 10 Kategorien, 1 bis 10 Fragen pro Kategorie, 2 bis 8 Teams.
-- Bei Zufalls-Challenges wird die ursprüngliche Frage des ausgewählten Feldes für diese Partie ersetzt; der Punktwert des Feldes bleibt erhalten.
-- Lehrermodus und Spielansicht verwenden lokale Browser-Synchronisierung, keine Smartphone-Räume. Die Beameransicht blendet Lösungen bis zur Freigabe aus, bietet aber keine Zugriffssicherheit gegen Nutzer mit Zugriff auf den Lehrerbrowser.
+- Spezialfelder direkt in den Fragen definieren. Keine zufälligen Ersatzfragen beim Spielstart.
+- Lehrermodus und Spielmodus sind zwei Bereiche derselben Website, ohne separates Beamerfenster.
 
 ## Status
 
