@@ -14,7 +14,7 @@ Ein schlichter Jeopardy Creator für den Unterricht. Keine Installation und kein
 - **Lehrermodus:** Spiele erstellen, importieren, bearbeiten und verwalten. Spielfarbe und optionale Regeln werden pro Spiel gespeichert.
 - **Spielmodus:** Direkt bedienbares Spielfeld für den Beamer im selben Fenster. Lösungen erscheinen erst nach Klick auf Lösung anzeigen. Punkte, Timer, Rückgängig und Rückkehr zum Lehrermodus sind integriert.
 - **Spielstart:** Nur Teamanzahl, Teamnamen und Standardantwortzeit einstellen.
-- **Spezialfelder:** Alle-Team-Challenges und doppelte Punkte werden im Creator fest auf bestimmten Feldern definiert und erst beim Öffnen sichtbar. Bei Challenges bleibt das ursprünglich auswählende Team am Zug.
+- **Spezialfelder:** Alle-Team-Challenge, Duell, Schätzduell und Alle antworten werden fest auf bestimmten Feldern definiert. Bei allen Spezialfeldern bleibt das ursprünglich auswählende Team am Zug. Sammelaufgaben werden gleichzeitig schriftlich auf einem Blatt gelöst.
 - **Medien:** Optionale direkte Bild-, Audio- oder Video-URLs; YouTube-Links werden unterstützt. Medien müssen erreichbar sein und die Einbettung erlauben.
 - **Speicherung:** Spiele und Spielstand werden lokal im Browser gespeichert. JSON-Export dient als Backup. Supabase ist noch nicht angeschlossen.
 
@@ -37,7 +37,7 @@ Im Creator unter Importieren → Format / ChatGPT-Prompt den Prompt kopieren und
         },
         {
           "points": 200,
-          "question": "Nennt in 30 Sekunden möglichst viele Marken.",
+          "question": "Notiert in 30 Sekunden möglichst viele unterschiedliche Marken auf einem Blatt.",
           "answer": "Das Team mit den meisten gültigen Marken gewinnt.",
           "type": "challenge",
           "seconds": 30
@@ -58,7 +58,7 @@ Im Creator unter Importieren → Format / ChatGPT-Prompt den Prompt kopieren und
 ```
 
 - Erforderlich: Titel, Kategorien, Fragen und Antworten; Punktwerte werden bei Bedarf ergänzt.
-- Optional: `type` (normal, challenge, double), `seconds`, `media` (Objekt mit type: image/audio/video und url), `final` (Frage und Antwort), `settings.theme` (blue, purple, green, red, teal, gold).
+- Optional: `type` (normal, challenge, duel, estimate, allcorrect), `target` (korrekter numerischer Wert bei estimate), `seconds`, `media` (Objekt mit type: image/audio/video und url), `final` (Frage und Antwort), `settings.theme` (blue, purple, green, red, teal, gold).
 - 1 bis 10 Kategorien, 1 bis 10 Fragen pro Kategorie, 2 bis 8 Teams.
 - Spezialfelder direkt in den Fragen definieren. Keine zufälligen Ersatzfragen beim Spielstart.
 - Lehrermodus und Spielmodus sind zwei Bereiche derselben Website, ohne separates Beamerfenster.
